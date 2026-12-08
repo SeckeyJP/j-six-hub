@@ -2,11 +2,13 @@
 
 > **これはリプレイです。実際の AI は動作していません。** J-SIX Hub は構想段階であり、実装された製品ではありません。
 
-J-SIX Hub は、[J-SIX](https://github.com/SeckeyJP/j-six) の工程（Phase・ゲート・証跡）を中央で管理し、AI エージェントの実行もその管理下に置くことで、複数チーム・複数ベンダーでもプロセス適合性が保たれる開発基盤の構想です。構想文書は J-SIX の [`docs/control-plane/`](https://github.com/SeckeyJP/j-six/tree/main/docs/control-plane) にあります。
+J-SIX Hub は、[J-SIX](https://github.com/SeckeyJP/j-six) などの開発プロセスを、大勢のチームや複数のベンダーで回すときの統制の仕組みを考える構想です。いま提案している形は提出・照合型です。各組織は自分の環境で作業を進め、Hub はそこから出てきた成果物と証跡を、プロセス側があらかじめ宣言した内容と突き合わせ、決めておいた統制点ごとに判定して記録を残します。ねらいは、プロセスに沿って進めたことを説明でき、外れたところを見つけて戻せるようにすることです。Hub 自体は AI を動かさず、マージもしません（作業をどこで行ったかは記録に残します）。この提案は J-SIX の [ADR-0010](https://github.com/SeckeyJP/j-six/blob/main/docs/control-plane/adr/0010-submission-and-verification.md)（提案中）と[構想文書](https://github.com/SeckeyJP/j-six/blob/main/docs/control-plane/governance-concept.md)にあり、すべて仮説で、実装・実証はしていません。
 
-本リポジトリは、この構想を説明するための **リプレイ型サンプル** です。J-SIX を実際に回した記録を、Hub の管理画面として時系列に再生します。
+もともとの構想は、工程を中央で管理し AI エージェントの実行もその管理下に置く中央実行型（J-SIX の [ADR-0005](https://github.com/SeckeyJP/j-six/blob/main/docs/control-plane/adr/0005-central-execution-with-local-fallback.md)）でした。ADR-0010 が承認されるまでは中央実行型の ADR も置き換わらず、提案の上では中央実行は必須ではない機能（F18）の一つになります。構想文書の一覧は J-SIX の [`docs/control-plane/`](https://github.com/SeckeyJP/j-six/tree/main/docs/control-plane) にあります。
 
-この公開リプレイとは別に、単一 PC の中央実行型 PoC を段階的に構築しています。[単一runの要求](docs/specs/local-execution-requirement-spec.md)・[設計](docs/specs/local-execution-design-spec.md)・[ADR](docs/adr/0007-local-execution-poc.md)と、[全工程の要求](docs/specs/developer-journey-requirement-spec.md)・[設計](docs/specs/developer-journey-design-spec.md)・[ADR](docs/adr/0008-developer-workbench.md)に基づき、固定process・非公開Git台帳・成果物照合と、**Phase 0〜6の合成案件 dry run を行う localhost 開発者画面／中央監視／書込API**を実装しています。P4 の候補生成は固定 fake adapter で、G1/G2 と P5 の検査はローカルで実行します。Codex／Claude Code CLI の接続は次段階です。公開ページは引き続きAIを動かさず、企業の実案件への適用も対象外です。
+本リポジトリの公開ページは、中央実行型の構想を説明していた時期（2026-09）に作った **リプレイ型サンプル** です。J-SIX を実際に回した記録を、Hub の管理画面として時系列に再生します。画面の「構想：」で始まる説明は当時のもので、提出・照合型への見直しは反映していません。
+
+この公開リプレイとは別に、単一 PC の中央実行型 PoC を段階的に構築しています。[単一runの要求](docs/specs/local-execution-requirement-spec.md)・[設計](docs/specs/local-execution-design-spec.md)・[ADR](docs/adr/0007-local-execution-poc.md)と、[全工程の要求](docs/specs/developer-journey-requirement-spec.md)・[設計](docs/specs/developer-journey-design-spec.md)・[ADR](docs/adr/0008-developer-workbench.md)に基づき、固定process・非公開Git台帳・成果物照合と、**Phase 0〜6の合成案件 dry run を行う localhost 開発者画面／中央監視／書込API**を実装しています。P4 の候補生成は固定 fake adapter で、G1/G2 と P5 の検査はローカルで実行します。Codex／Claude Code CLI の接続は次段階の候補です。提案中の提出・照合型の上では、この PoC は F18（中央実行器）を試すものという扱いで、実 CLI の接続を含めて続けるか、縮めるか、やめるかは決まっていません（[ADR-0010](https://github.com/SeckeyJP/j-six/blob/main/docs/control-plane/adr/0010-submission-and-verification.md)）。提出・照合型の Hub は実装していません。公開ページは引き続きAIを動かさず、企業の実案件への適用も対象外です。
 
 **公開ページ**: https://seckeyjp.github.io/j-six-hub/ （初回はガイドツアーが始まります。上部の「ガイド」でいつでも開き直せます）
 

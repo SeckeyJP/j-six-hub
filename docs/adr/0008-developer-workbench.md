@@ -2,6 +2,8 @@
 
 **状態**: 採用・段階実装中 | **日付**: 2026-09-27 | **対象**: 単一PCの合成案件PoC
 
+> 2026-12 注記: J-SIX で提案中の [ADR-0010](https://github.com/SeckeyJP/j-six/blob/main/docs/control-plane/adr/0010-submission-and-verification.md) の上では、この PoC は F18（中央実行器）を試すものという扱いになる。現在の実装状況は [README](../../README.md) の PoC の説明を参照する。
+
 ## 背景
 
 公開Hubは過去記録を再生する閲覧専用サンプルである。[ADR-0007](0007-local-execution-poc.md)と[単一run設計](../specs/local-execution-design-spec.md)は、Hubによるタスク投入・検査とlocalhostの読取画面を定めた。しかし、開発者がJ-SIXのPhase 0〜6を一巡するには、案件作成、成果物提出、工程レビュー、差戻し、タスク実行、最終納品までの操作が必要である。ターミナルコマンドだけでは工程の不足理由や次の作業を一望しにくい。

@@ -4,13 +4,14 @@
 > J-SIX (Japanese SI Transformation) プロセスに基づいています。
 > J-SIX の `templates/claude-md/base.md` と `web-app.md` から作成しました。
 > Hub 自体を J-SIX で開発し、その記録をケーススタディにします（J-SIX `docs/control-plane/` の ADR を参照）。現行の公開物はリプレイ型サンプルです。別に単一 PC の中央実行型 PoC を段階実装中で、固定合成タスクを使う Phase 0〜6 の dry run、工程判定・Git台帳・成果物照合・localhost API／開発者画面があります。実 Codex／Claude Code CLI 接続は未実装です。
+> Hub の構想そのものは、J-SIX 本体で見直しを提案しています（[ADR-0010](https://github.com/SeckeyJP/j-six/blob/main/docs/control-plane/adr/0010-submission-and-verification.md)、[構想文書](https://github.com/SeckeyJP/j-six/blob/main/docs/control-plane/governance-concept.md)。どちらも提案中）。提案では、Hub は各組織が手元で進めた作業の成果物と証跡を受け取って突き合わせる側に回り、AI の実行を中央に集めることは必須でなくなります。この提案の上では、上の単一 PC PoC は F18（中央実行器）を試すものという扱いになり、実 CLI の接続を含めて PoC を続けるか、縮めるか、やめるかはまだ決まっていません。提出・照合型の Hub は実装していません。
 
 ---
 
 ## プロジェクト概要
 
 - **システム名**: J-SIX Hub（公開リプレイ型サンプル／一部実装中の単一 PC 中央実行・全工程 PoC）
-- **目的**: 公開リプレイは J-SIX 実行記録を再生して構想を説明する。単一 PC PoC は、開発者が合成案件を Phase 0〜6 まで進め、Hub が成果物・ゲート・AI 投入と受入れを管理する設計を検証する
+- **目的**: 公開リプレイは J-SIX 実行記録を再生して構想を説明する。単一 PC PoC は、開発者が合成案件を Phase 0〜6 まで進め、Hub が成果物・ゲート・AI 投入と受入れを管理する設計を検証する。提出・照合型の構想（提案中・未実装）は、本書と README の記述、J-SIX へのリンクで案内する。公開リプレイの画面にはこの構想を反映していない
 - **主要ステークホルダー**: 著者（H.Sekita / GitHub: SeckeyJP）、記事・論文の読者
 - **開発体制**: 著者1名 + AI 開発支援。PoC の作業 CLI は run ごとに Codex／Claude Code の一方を選ぶ
 - **J-SIX Stage**: Stage 3（J-SIX）
@@ -28,9 +29,9 @@
 
 - リプレイ要求／Design Spec: `docs/specs/requirement-spec.md`、`docs/specs/design-spec.md`
 - 単一 PC PoC 要求／Design Spec: `docs/specs/local-execution-requirement-spec.md`、`docs/specs/local-execution-design-spec.md`。独立レビュー後にコード着手
-- 全工程の開発者体験: `docs/specs/developer-journey-requirement-spec.md`、`docs/specs/developer-journey-design-spec.md`、`docs/adr/0008-developer-workbench.md`。固定合成タスクのdry runを実装済み。実CLI接続は別段階で独立レビュー・gate通過後に着手
+- 全工程の開発者体験: `docs/specs/developer-journey-requirement-spec.md`、`docs/specs/developer-journey-design-spec.md`、`docs/adr/0008-developer-workbench.md`。固定合成タスクのdry runを実装済み。実CLI接続は別段階の候補で、手を付ける場合は独立レビュー・gate通過後
 - ADR（Hub 固有）: `docs/adr/`
-- 構想・決定事項（D1〜D9）: J-SIX リポジトリ `docs/control-plane/`
+- 構想・決定事項（D1〜D10）: J-SIX リポジトリ `docs/control-plane/`。D10（提出・照合型）と、それに伴う D3（第4項）・D7・D8 の変更は ADR-0010 とあわせて提案中。提出・照合型の構想文書は `docs/control-plane/governance-concept.md`、判断は `docs/control-plane/adr/0010-submission-and-verification.md`
 - リプレイ用データ: `data/`（M3 で作成）
 - プロセス定義: J-SIX リポジトリ `process/jsix-process.yaml` を **タグまたはコミット SHA を指定して** 取り込む
 
@@ -74,7 +75,9 @@ J-SIX `docs/control-plane/adr/` の ADR に従う。変更が必要だと考え�
 - **ローカルPoCの開発者ワークベンチと中央監視を公開リプレイから分離する**。開発者の提出・模擬判断はHubの書込APIを経由し、同じGit台帳から投影する。単一利用者の模擬操作を正式な顧客承認と呼ばない
 - **リプレイの全イベントに provenance（`measured` 実測 / `reconstructed` 再構成）を付け、画面にも表示する**。PoC 実行イベントには実行経路・未検証範囲を別に記録する
 - 架空シナリオを作る場合は全イベントを `reconstructed` とし、画面上でも架空と明示する（受発注連携と Program。docs/adr/0003）
-- **単一 PC PoC のみ** J-SIX の[ADR-0009](https://github.com/SeckeyJP/j-six/blob/main/docs/control-plane/adr/0009-local-cli-execution-poc.md)に従う。Codex または Claude Code CLI のサブスクリプション認証を run ごとに使い、API キー・SDK・従量課金への自動切替をしない。Git に許可と実行要求を保存確認する前に起動しない。同一 OS ユーザーによる強い権限分離や承認の真正性を主張しない
+- **単一 PC PoC のみ** J-SIX の[ADR-0009](https://github.com/SeckeyJP/j-six/blob/main/docs/control-plane/adr/0009-local-cli-execution-poc.md)に従う。Codex または Claude Code CLI のサブスクリプション認証を run ごとに使い、API キー・SDK・従量課金への自動切替をしない。Git に許可と実行要求を保存確認する前に起動しない。同一 OS ユーザーによる強い権限分離や承認の真正性を主張しない。PoC のこの先の扱いは冒頭の注記を参照する
+- **統制方式の転換は提案の段階にとどまる**。中央実行型から提出・照合型へ切り替える提案（J-SIX [ADR-0010](https://github.com/SeckeyJP/j-six/blob/main/docs/control-plane/adr/0010-submission-and-verification.md)、提案中）が承認されない限り、中央実行型を定めた J-SIX [ADR-0005](https://github.com/SeckeyJP/j-six/blob/main/docs/control-plane/adr/0005-central-execution-with-local-fallback.md) は有効なままとする。提出・照合型の機能を Hub に作るときは、Hub 側の要求・設計 Spec と ADR を先に独立レビューに通す。いまの PoC を提出・照合型の実装として説明しない。ADR-0010 が承認・却下されたら、この項を見直す
+- **Hub が J-SIX のプロセス定義に足す語は3種に限る**（J-SIX [ADR-0003](https://github.com/SeckeyJP/j-six/blob/main/docs/control-plane/adr/0003-dependency-direction-and-process-as-data.md) 第4項、提案中）。節目テンプレート、共通状態モデル、HR 宣言スキーマの3つで、どれも Hub が自分で持ち、J-SIX のプロセス定義そのものを増やしたり書き換えたりする手段にしない。この限定は J-SIX のプロセス定義に向けた語の話であり、PoC の方針 ID、台帳 record の種別や形式、不足理由の名前空間といった Hub 内部の実装の語には及ばない。第4項が承認されるまでは Hub 側の Spec の中で提案として扱い、承認・却下されたらこの項を見直す
 
 ---
 
