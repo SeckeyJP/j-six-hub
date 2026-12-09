@@ -4,6 +4,8 @@
 
 提案中（要求・設計 Spec の独立レビュー前、実装前）
 
+2026-12 注記: 括弧内は 2026-09-27 時点の状況である。現在の実装状況は [README](../../README.md) の PoC の説明を参照する。J-SIX で提案中の [ADR-0010](https://github.com/SeckeyJP/j-six/blob/main/docs/control-plane/adr/0010-submission-and-verification.md) の上では、この PoC は F18（中央実行器）を試すものという扱いになる。
+
 ## 日付
 
 2026-09-27
